@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import FileUpload from './FileUpload'
 import InteractivePDFViewer from './InteractivePDFViewer'
 import { PDFService } from '../services/PDFService'

@@ -1,4 +1,4 @@
-import { PDFDocument, PDFImage, PDFPage, rgb } from 'pdf-lib'
+import { PDFDocument, PDFImage, rgb } from 'pdf-lib'
 
 export interface PDFModificationConfig {
   logoPositions: Array<{

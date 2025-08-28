@@ -72,6 +72,8 @@ export default function InteractivePDFViewer({ file, onConfigComplete, onCancel 
       const canvas = canvasRef.current
       const context = canvas.getContext('2d')
 
+      if (!context) return
+
       const viewport = page.getViewport({ scale })
       canvas.width = viewport.width
       canvas.height = viewport.height
@@ -82,13 +84,13 @@ export default function InteractivePDFViewer({ file, onConfigComplete, onCancel 
       }).promise
 
       // Draw existing selections
-      drawSelections(context, viewport)
+      drawSelections(context)
     } catch (error) {
       console.error('Error rendering page:', error)
     }
   }
 
-  const drawSelections = (context: CanvasRenderingContext2D, viewport: any) => {
+  const drawSelections = (context: CanvasRenderingContext2D) => {
     // Draw logo selections
     logoSelections.forEach((selection, index) => {
       context.strokeStyle = '#3b82f6'
@@ -103,7 +105,7 @@ export default function InteractivePDFViewer({ file, onConfigComplete, onCancel 
     })
 
     // Draw text selections
-    textSelections.forEach((selection, index) => {
+    textSelections.forEach((selection) => {
       context.strokeStyle = '#10b981'
       context.lineWidth = 2
       context.setLineDash([3, 3])
